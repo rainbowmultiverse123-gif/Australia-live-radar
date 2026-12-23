@@ -1,4 +1,4 @@
-<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Australia live radar map</title>
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Australia live radar map</title>
 <style>/* required styles */
 
 .leaflet-pane,
@@ -676,13 +676,17 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .leaflet-popup-content b{font-size:16px}.tag{display:inline-block;color:#fff;border-radius:10px;padding:2px 8px;font-weight:700}#bar{max-width:520px;margin:auto;border:1px solid #ffffff2e;backdrop-filter:blur(8px)}.row{display:flex;gap:8px;align-items:center}
 #bar button{font:inherit;color:#fff;background:#ffffff1f;border:0;border-radius:18px;padding:5px 12px;cursor:pointer}#seek{width:100%;accent-color:#38d0e8}
 #scale{border-radius:6px;overflow:hidden}#scale span{border:0!important;color:#fff;text-shadow:0 0 3px #000;padding:3px 0!important;font-weight:700}
-.leaflet-control-zoom a{width:48px!important;height:48px!important;line-height:48px!important;font-size:28px!important}.key{justify-content:space-between;font-size:11px;opacity:.85}.leaflet-rain-pane img{image-rendering:pixelated}</style>
+.leaflet-control-zoom a{width:48px!important;height:48px!important;line-height:48px!important;font-size:28px!important}@media(max-width:600px),(max-height:500px){#list{width:auto;max-width:72vw;max-height:55%;font-size:13px}#list summary{padding:4px 0}
+#bar{left:6px;right:6px;bottom:calc(18px + env(safe-area-inset-bottom));padding:8px}#bar .key,#bar small{font-size:10px}#bar b{font-size:12px;flex:1}
+.leaflet-control-zoom a{width:44px!important;height:44px!important;line-height:44px!important}.leaflet-control-attribution{font-size:9px}}
+@media(pointer:coarse){#bar button{min-height:40px;min-width:40px}#seek{height:32px}#list button{min-height:44px}.pin::after{content:'';position:absolute;inset:-8px}}
+.key{justify-content:space-between;font-size:11px;opacity:.85}.leaflet-rain-pane img{image-rendering:pixelated}</style>
 <div id="m"></div><details class="p" id="list" open><summary>⚠️ Warnings · 23 Dec snapshot</summary></details>
 <div class="p" id="bar"><div class="row"><button id="play">⏸</button><b id="time"></b></div><input id="seek" type="range" min="0" max="5" value="5" aria-label="Radar time"><div id="scale"></div><div class="row key"><span>Light</span><span>Moderate</span><span>Heavy</span><span>Very heavy / hail</span></div><small>dBZ, colours approximate · <a style="color:#8fd8ff" href="https://www.rainviewer.com" target="_blank">Weather data by RainViewer</a></small></div>
 <script>
 const W=[["storm",149.4,-32.4, "Severe thunderstorm warning", "NSW: Wollongong, Nowra, Katoomba, Mudgee, Coonabarabran, Walgett", "Damaging winds and heavy rain that may cause flash flooding.", "Reported 2:00 pm AEDT 23 Dec", "South Coast Register, citing BOM", "https://www.southcoastregister.com.au/story/9413635/severe-thunderstorm-warning-issued-for-the-illawarra-by-bom/"], ["storm",146.2,-41.9, "Severe thunderstorm warning", "Just north of Hobart", "Heavy rainfall.", "BOM update 2:00 pm AEDT 23 Dec", "BOM release, National Tribune", "https://www.nationaltribune.com.au/severe-weather-update-dangerous-storms-and-surf-for-the-east/"], ["fire", 139.5, -30, "Fire weather warning: extreme", "SA: North East Pastoral district", "Extreme fire danger today. Follow CFS advice.", "23 Dec", "Glam Adelaide, citing BOM", "https://glamadelaide.com.au/adelaide-weather-forecast-for-wednesday-december-23rd-and-the-days-ahead/"], ["fire", 148, -40, "Bushfire emergency warning", "Flinders Island, Tasmania", "Fire broke containment lines. From fire authorities, not BOM. Check TasALERT.", "Reported 9:36 am 23 Dec", "AAP, The Rural", "https://www.therural.com.au/story/9413420/fire-danger-persists-despite-overnight-cool-change/"], ["heat",144.8,-18.3, "Severe heatwave warning", "QLD: North Tropical Coast and Tablelands, Herbert and Lower Burdekin", "Mid-to-high 30s later this week.", "Reported 23 Dec", "The Express Gazette", "https://www.express-gazette.com/climate-environment/australians-face-days-of-rain-storms-and-scorching-heat-for-christmas-316000"], ["heat", 147.9, -41.6, "Severe heatwave warning", "Tasmania: North East, East Coast, Midlands, South East, Furneaux and King Islands", "Easing into Thursday.", "BOM, issued 2:04 pm AEDT 23 Dec", "Bureau of Meteorology", "https://www.bom.gov.au/warning/heatwave-warning/IDT21013"]],R=[["Brisbane (Mt Stapylton)",-27.718,153.24],["Sydney (Terrey Hills)",-33.701,151.21],["Melbourne (Laverton)",-37.855,144.755],["Adelaide (Buckland Park)",-34.617,138.469],["Perth (Serpentine)",-32.392,115.867],["Darwin (Berrimah)",-12.456,130.927],["Cairns (Saddle Mountain)",-16.818,145.683],["Townsville (Hervey Range)",-19.42,146.551],["Hobart (Mt Koonya)",-43.112,147.806],["Canberra (Captains Flat)",-35.661,149.512]];
 const C={storm:['#7b4fc9','S'],fire:['#d5352b','F'],heat:['#d97706','H'],flood:['#1d6fd1','W'],radar:['#0f8f9e','R']};
-const map=L.map('m',{zoomControl:false,scrollWheelZoom:false,zoomSnap:0,zoomDelta:.5,wheelPxPerZoomLevel:35,wheelDebounceTime:20,minZoom:4,maxZoom:17,maxBounds:[[-56,90],[4,180]],maxBoundsViscosity:1}).fitBounds([[-44,112],[-10,155]]);
+const map=L.map('m',{zoomControl:false,scrollWheelZoom:false,zoomSnap:0,zoomDelta:.5,wheelPxPerZoomLevel:35,wheelDebounceTime:20,minZoom:3,maxZoom:17,maxBounds:[[-56,90],[4,180]],maxBoundsViscosity:1}).fitBounds([[-44,112],[-10,155]]);
 L.control.zoom({position:'topleft'}).addTo(map);
 const esri=s=>'https://server.arcgisonline.com/ArcGIS/rest/services/'+s+'/MapServer/tile/{z}/{y}/{x}';
 map.createPane('under').style.zIndex=100;
@@ -701,7 +705,7 @@ map._move(map.unproject(map.project(under,n).subtract(off),n),n);
 if(done){goal=null;map._moveEnd(true);map.panInsideBounds(map.options.maxBounds,{animate:false})}else requestAnimationFrame(glide)}
 const timed=[];W.forEach(w=>{const[t,lon,lat,title,area,text,when,src,url]=w;
 const m=pin(t,lat,lon,'<span class="tag" style="background:'+C[t][0]+'">'+t.toUpperCase()+'</span><br><b>'+title+'</b><p>'+area+'</p><p>'+text+'</p><small>'+when+'<br><a href="'+url+'" target="_blank">'+src+'</a></small>');
-const b=document.createElement('button');b.style.borderColor=C[t][0];b.innerHTML='<b>'+title+'</b><br><small>'+area+'<br>'+when+'</small>';b.onclick=()=>{map.flyTo([lat,lon],7);m.openPopup()};list.append(b);
+const b=document.createElement('button');b.style.borderColor=C[t][0];b.innerHTML='<b>'+title+'</b><br><small>'+area+'<br>'+when+'</small>';b.onclick=()=>{if(innerWidth<600)list.open=false;map.flyTo([lat,lon],7);m.openPopup()};list.append(b);
 const end=Date.parse(t==='storm'?'2026-12-23T09:00:00Z':t==='fire'?'2026-12-23T14:00:00Z':area.startsWith('QLD')?'2026-12-26T13:00:00Z':'2026-12-24T13:00:00Z');timed.push({end,m,b})});
 function expire(){timed.forEach(o=>{if(Date.now()>o.end){o.m.remove();o.b.remove();o.gone=true}});if(timed.every(o=>o.gone)&&!document.getElementById('none'))list.insertAdjacentHTML('beforeend','<p id="none">This snapshot is out of date. That does not mean there are no warnings.</p>')}
 expire();setInterval(expire,60000);
@@ -722,7 +726,7 @@ l.t=f.time;let wait;l.on('tileerror',()=>{if(!wait)wait=setTimeout(()=>{wait=0;i
 layers.forEach(l=>{if(!next.includes(l))l.remove();else l.setOpacity(0)});layers=next;times=p.map(f=>f.time);seek.max=p.length-1;i=0;show(p.length-1)}
 catch(e){if(mine===req){if(layers.length)show(i);time.textContent=layers.length?'Update failed, showing last radar. Retrying…':'Radar could not load. Retrying…'}}}
 function clear(){layers.forEach(l=>l.remove());layers=[];i=0;ring&&ring.remove();sel=null}
-async function pick(n,lat,lon){clear();const mine=++req;sel=[lat,lon];bar.style.display='block';time.textContent='Loading '+n+'…';
+async function pick(n,lat,lon){if(innerWidth<600){list.open=false;map.closePopup()}clear();const mine=++req;sel=[lat,lon];bar.style.display='block';time.textContent='Loading '+n+'…';
 ring=L.circle(sel,{radius:256000,color:'#7ff0ff',weight:2,fill:false,interactive:false}).addTo(map);ring.name=n;map.fitBounds(L.latLng(sel).toBounds(540000));clip();
 await frames(mine)}
 setInterval(()=>{if(sel)frames(req)},120000);
@@ -741,7 +745,7 @@ const street=L.tileLayer(esri('World_Street_Map'),{maxZoom:19,maxNativeZoom:19,a
 street.setZIndex(3);
 function auto(){const close=map.getZoom()>=11;if(close){street.addTo(map)}else street.remove();map.getPane('names').style.display=close?'none':''}
 map.on('zoomend',auto);auto();
-street.on('tileerror',()=>{if(document.getElementById('serr'))return;const n=L.DomUtil.create('div','p',document.body);n.id='serr';n.style.cssText='top:10px;left:50%;transform:translateX(-50%)';n.textContent='The street map could not load. Open this file in a web browser with internet.'});
-let warned=false;sat.forEach(l=>l.on('tileerror',()=>{if(warned)return;warned=true;const n=L.DomUtil.create('div','p',document.body);n.style.cssText='top:10px;left:50%;transform:translateX(-50%)';n.textContent='Online map pictures are not loading, so roads and detail cannot show here. Open this file in a web browser with internet.'}));
-const k=L.control({position:'topleft'});k.onAdd=()=>{const e=L.DomUtil.create('div','p');e.style.position='static';e.innerHTML='<button id="home" style="cursor:pointer">⌂ Whole map</button><br>'+[['radar','Radar'],['storm','Storm'],['fire','Fire'],['heat','Heat']].map(([t,n])=>'<span style="color:'+C[t][0]+'">●</span> '+C[t][1]+' = '+n).join('<br>');L.DomEvent.disableClickPropagation(e);e.querySelector('button').onclick=()=>{x.click();map.closePopup();map.fitBounds([[-44,112],[-10,155]])};return e};k.addTo(map);
+street.on('tileerror',()=>{if(document.getElementById('serr'))return;const n=L.DomUtil.create('div','p',document.body);n.id='serr';n.style.cssText='top:64px;left:50%;transform:translateX(-50%);width:max-content;max-width:80vw';n.textContent='The street map could not load. Open this file in a web browser with internet.'});
+let warned=false;sat.forEach(l=>l.on('tileerror',()=>{if(warned)return;warned=true;const n=L.DomUtil.create('div','p',document.body);n.style.cssText='top:64px;left:50%;transform:translateX(-50%);width:max-content;max-width:80vw';n.textContent='Online map pictures are not loading, so roads and detail cannot show here. Open this file in a web browser with internet.'}));
+
 </script>
